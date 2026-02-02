@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan Ulang Tahun 💖</title>
+
+<style>
+body{
+  font-family:Arial, sans-serif;
+  background:#ffe6f0;
+  margin:0;
+  text-align:center;
+  overflow-x:hidden;
+}
+.box{
+  background:#fff;
+  max-width:400px;
+  margin:50px auto;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+button{
+  background:#ff4d6d;
+  color:#fff;
+  border:none;
+  padding:10px 20px;
+  border-radius:8px;
+  cursor:pointer;
+}
+a{word-break:break-all;}
+
+.popup{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+.popup-box{
+  background:#fff;
+  padding:25px;
+  border-radius:15px;
+  max-width:320px;
+}
+
+.footer{
+  font-size:12px;
+  color:#777;
+  margin-top:20px;
+}
+
+/* ❤️ LOVE JATUH */
+.heart{
+  position:fixed;
+  top:-10px;
+  color:#ff2d55;
+  font-size:22px;
+  animation:fall linear infinite;
+  pointer-events:none;
+}
+@keyframes fall{
+  to{transform:translateY(120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= FORM PENGIRIM ================= -->
+<div class="box" id="form">
+  <h3>Buat Pesan 💌</h3>
+  <input id="from" placeholder="Nama pengirim">
+  <input id="to" placeholder="Nama penerima">
+  <textarea id="msg" placeholder="Pesan ulang tahun"></textarea>
+  <button onclick="buatLink()">Buat Link</button>
+  <p id="hasil"></p>
+
+  <div class="footer">
+    Website dibuat oleh <b>Dea Rahmadani</b><br>
+    GitHub: Rahma8112002
+  </div>
+</div>
+
+<!-- ================= POPUP LUCU ================= -->
+<div class="popup" id="p1" style="display:none;">
+  <div class="popup-box">
+    <p>Eh… kamu yakin mau lanjut? 👀</p>
+    <button onclick="next(1)">Yakin</button>
+    <button onclick="next(1)">Banget!</button>
+  </div>
+</div>
+
+<div class="popup" id="p2" style="display:none;">
+  <div class="popup-box">
+    <p>Siapin senyum dulu ya 😆</p>
+    <button onclick="next(2)">Udah 😁</button>
+  </div>
+</div>
+
+<div class="popup" id="p3" style="display:none;">
+  <div class="popup-box">
+    <p>Oke terakhir… siap? 💖</p>
+    <button onclick="next(3)">Siap!</button>
+  </div>
+</div>
+
+<div class="popup" id="p4" style="display:none;">
+  <div class="popup-box">
+    <p>
+Pergi ke taman memetik melati,<br>
+Tak lupa membawa bunga kenanga.<br>
+Selamat ulang tahun kuucapkan tulus dari hati,<br>
+Semoga bahagia, sehat, dan tercapai semua cita-cita 🌸🎉
+    </p>
+    <button onclick="tampil()">Lanjut 🎁</button>
+  </div>
+</div>
+
+<!-- ================= PESAN ================= -->
+<div class="box" id="pesan" style="display:none;">
+  <h3 id="judul"></h3>
+  <p id="isi"></p>
+  <b id="pengirim"></b>
+
+  <div class="footer">
+    Website dibuat oleh <b>Dea Rahmadani</b><br>
+    GitHub: Rahma8112002
+  </div>
+</div>
+
+<script>
+/* ===== GENERATE LINK ===== */
+function buatLink(){
+  var f=document.getElementById("from").value;
+  var t=document.getElementById("to").value;
+  var m=document.getElementById("msg").value;
+
+  if(f==""||t==""||m==""){
+    alert("Lengkapi semua ya 😊");
+    return;
+  }
+
+  var link=location.pathname+
+    "?from="+encodeURIComponent(f)+
+    "&to="+encodeURIComponent(t)+
+    "&msg="+encodeURIComponent(m);
+
+  document.getElementById("hasil").innerHTML=
+    'Link untuk penerima:<br><a href="'+link+'" target="_blank">'+link+'</a>';
+}
+
+/* ===== MODE PENERIMA ===== */
+var q=new URLSearchParams(location.search);
+if(q.get("from")){
+  document.getElementById("form").style.display="none";
+  document.getElementById("p1").style.display="flex";
+}
+
+/* ===== POPUP FLOW ===== */
+function next(n){
+  document.getElementById("p"+n).style.display="none";
+  document.getElementById("p"+(n+1)).style.display="flex";
+}
+
+/* ===== TAMPIL PESAN + LOVE ===== */
+function tampil(){
+  document.getElementById("p4").style.display="none";
+  document.getElementById("pesan").style.display="block";
+
+  document.getElementById("judul").innerText =
+    "Untuk "+q.get("to")+" 💖";
+  document.getElementById("isi").innerText =
+    q.get("msg");
+  document.getElementById("pengirim").innerText =
+    "— "+q.get("from");
+
+  mulaiLove();
+}
+
+/* ===== LOVE BERJATUH ===== */
+function mulaiLove(){
+  setInterval(function(){
+    var h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(18+Math.random()*15)+"px";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
