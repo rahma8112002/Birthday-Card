@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pesan Ulang Tahun 💖</title>
-
 <style>
 body{
   font-family:Arial, sans-serif;
@@ -37,7 +36,6 @@ button{
   cursor:pointer;
 }
 a{word-break:break-all;}
-
 .popup{
   position:fixed;
   top:0;left:0;
@@ -54,13 +52,11 @@ a{word-break:break-all;}
   border-radius:15px;
   max-width:320px;
 }
-
 .footer{
   font-size:12px;
   color:#777;
   margin-top:20px;
 }
-
 /* ❤️ LOVE JATUH */
 .heart{
   position:fixed;
@@ -75,10 +71,9 @@ a{word-break:break-all;}
 }
 </style>
 </head>
-
 <body>
 
-<!-- ================= FORM PENGIRIM ================= -->
+<!-- FORM PENGIRIM -->
 <div class="box" id="form">
   <h3>Buat Pesan 💌</h3>
   <input id="from" placeholder="Nama pengirim">
@@ -86,14 +81,13 @@ a{word-break:break-all;}
   <textarea id="msg" placeholder="Pesan ulang tahun"></textarea>
   <button onclick="buatLink()">Buat Link</button>
   <p id="hasil"></p>
-
   <div class="footer">
     Website dibuat oleh <b>Dea Rahmadani</b><br>
     GitHub: Rahma8112002
   </div>
 </div>
 
-<!-- ================= POPUP LUCU ================= -->
+<!-- POPUP LUCU -->
 <div class="popup" id="p1" style="display:none;">
   <div class="popup-box">
     <p>Eh… kamu yakin mau lanjut? 👀</p>
@@ -128,12 +122,11 @@ Semoga bahagia, sehat, dan tercapai semua cita-cita 🌸🎉
   </div>
 </div>
 
-<!-- ================= PESAN ================= -->
+<!-- PESAN -->
 <div class="box" id="pesan" style="display:none;">
   <h3 id="judul"></h3>
   <p id="isi"></p>
   <b id="pengirim"></b>
-
   <div class="footer">
     Website dibuat oleh <b>Dea Rahmadani</b><br>
     GitHub: Rahma8112002
@@ -141,31 +134,35 @@ Semoga bahagia, sehat, dan tercapai semua cita-cita 🌸🎉
 </div>
 
 <script>
-/* ===== GENERATE LINK ===== */
+/* ===== GENERATE LINK PENDEK ===== */
 function buatLink(){
   var f=document.getElementById("from").value;
   var t=document.getElementById("to").value;
   var m=document.getElementById("msg").value;
-
   if(f==""||t==""||m==""){
-    alert("Lengkapi semua ya 😊");
-    return;
+    alert("Lengkapi semua ya 😊"); return;
   }
 
-  var link=location.pathname+
-    "?from="+encodeURIComponent(f)+
-    "&to="+encodeURIComponent(t)+
-    "&msg="+encodeURIComponent(m);
+  var id=Math.random().toString(36).substr(2,5);
+  localStorage.setItem("pesan_"+id, JSON.stringify({
+    from:f, to:t, msg:m
+  }));
 
+  var link = location.pathname + "?id=" + id;
   document.getElementById("hasil").innerHTML=
     'Link untuk penerima:<br><a href="'+link+'" target="_blank">'+link+'</a>';
 }
 
 /* ===== MODE PENERIMA ===== */
 var q=new URLSearchParams(location.search);
-if(q.get("from")){
-  document.getElementById("form").style.display="none";
-  document.getElementById("p1").style.display="flex";
+var id = q.get("id");
+if(id){
+  var data = localStorage.getItem("pesan_"+id);
+  if(data){
+    window.pesanData = JSON.parse(data);
+    document.getElementById("form").style.display="none";
+    document.getElementById("p1").style.display="flex";
+  } else alert("Pesan tidak ditemukan 😢");
 }
 
 /* ===== POPUP FLOW ===== */
@@ -178,14 +175,9 @@ function next(n){
 function tampil(){
   document.getElementById("p4").style.display="none";
   document.getElementById("pesan").style.display="block";
-
-  document.getElementById("judul").innerText =
-    "Untuk "+q.get("to")+" 💖";
-  document.getElementById("isi").innerText =
-    q.get("msg");
-  document.getElementById("pengirim").innerText =
-    "— "+q.get("from");
-
+  document.getElementById("judul").innerText = "Untuk "+pesanData.to+" 💖";
+  document.getElementById("isi").innerText = pesanData.msg;
+  document.getElementById("pengirim").innerText = "— "+pesanData.from;
   mulaiLove();
 }
 
